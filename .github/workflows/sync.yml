@@ -1,0 +1,105 @@
+name: Synka och publicera Alice dashboard
+
+on:
+  schedule:
+    # Tider i UTC. Vintertid (UTC+1): 07:30, 12:07, 20:07. Sommartid blir det en timme senare.
+    - cron: "30 6 * * *"    # morgon – efter att nattens sömn synkats
+    - cron: "7 11 * * *"    # lunch
+    - cron: "7 19 * * *"    # kväll
+  workflow_dispatch:        # gör att du kan köra den manuellt (knappen "Run workflow")
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Stockholm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Rådatan sparas i GitHubs cache (inte i koden), så att varje körning bara hämtar det nya
+      - name: Hämta tidigare data
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Skapa config och token från Secrets
+        env:
+          GARMIN_API_KEY: ${{ secrets.GARMIN_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          MAX_HR: ${{ vars.MAX_HR }}
+          REST_HR: ${{ vars.REST_HR }}
+          SEX: ${{ vars.SEX }}
+        run: |
+          python - <<'PY'
+          import json, os
+          cfg = {
+              "garmin_api_key": os.environ.get("GARMIN_API_KEY", ""),
+              "google": {"client_id": os.environ.get("GOOGLE_CLIENT_ID", ""),
+                         "client_secret": os.environ.get("GOOGLE_CLIENT_SECRET", "")},
+              "max_hr": float(os.environ["MAX_HR"]) if os.environ.get("MAX_HR") else None,
+              "rest_hr": float(os.environ.get("REST_HR") or 60),
+              "sex": os.environ.get("SEX") or "female",
+          }
+          json.dump(cfg, open("config.json", "w"))
+          tok = {}
+          if os.environ.get("GOOGLE_REFRESH_TOKEN"):
+              tok["google"] = {"access_token": "", "refresh_token": os.environ["GOOGLE_REFRESH_TOKEN"], "expires_at": 0}
+          json.dump(tok, open("tokens.json", "w"))
+          PY
+
+      - name: Synka
+        run: |
+          if [ -f data/raw.json ]; then python app.py sync; else python app.py sync --days 365; fi
+
+      - name: Bygg dashboard
+        env:
+          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}   # för knappen "Synka nu" (hamnar bara i den krypterade sidan)
+          PLAN_CSV_URL: ${{ vars.PLAN_CSV_URL }}
+          DASHBOARD_TITLE: Alice trainingplan          # fliken Plan i Google-arket, publicerad som CSV (annars används plan.json)
+        run: python app.py dashboard --no-open
+
+      - name: Kryptera med ditt lösenord
+        env:
+          DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
+        run: |
+          if [ -z "$DASHBOARD_PASSWORD" ]; then echo "Secret DASHBOARD_PASSWORD saknas – publicerar inget." && exit 1; fi
+          # Fast salt (inte hemligt) gör att "Kom ihåg mig" fortsätter gälla efter varje ny synk
+          npx --yes staticrypt@3 dashboard.html -p "$DASHBOARD_PASSWORD" -s 717fbf215fc8e52936aa09a617bcc370 --short --remember 30 \
+            --template-title "Alice trainingplan" --template-instructions "Skriv ditt lösenord" \
+            --template-button "Öppna" --template-placeholder "Lösenord" --template-remember "Kom ihåg mig i 30 dagar" \
+            --template-error "Fel lösenord" -d site
+          mv site/dashboard.html site/index.html
+          cp privacy.html site/
+          rm -f dashboard.html
+          ls -la site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
