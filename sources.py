@@ -148,19 +148,6 @@ class Garmin:
             out += resp.get("data", []) if isinstance(resp, dict) else resp
         return out
 
-    def exercise(self, start, end):
-        """Träningspass loggade på Fitbit (löpning med GPS, styrka, promenader ...)."""
-        lo, hi = start.isoformat(), (end + timedelta(days=1)).isoformat()
-        tries = [f'exercise.interval.civil_start_time >= "{lo}" AND exercise.interval.civil_start_time < "{hi}"',
-                 f'exercise.interval.civil_end_time >= "{lo}" AND exercise.interval.civil_end_time < "{hi}"']
-        err = None
-        for f in tries:
-            try:
-                return self._list("exercise", f, 25)
-            except Exception as e:  # prova nästa filterform
-                err = e
-        raise err
-
     def sleep(self, start, end):
         out = []
         for a, b in date_chunks(start, end, 31):
@@ -316,6 +303,19 @@ class GoogleHealth:
     def daily_respiratory_rate(self, start, end):
         f = f'daily_respiratory_rate.date >= "{start}" AND daily_respiratory_rate.date < "{end + timedelta(days=1)}"'
         return self._list("daily-respiratory-rate", f, 1000)
+
+    def exercise(self, start, end):
+        """Träningspass loggade på Fitbit (löpning med GPS, styrka, promenader ...)."""
+        lo, hi = start.isoformat(), (end + timedelta(days=1)).isoformat()
+        tries = [f'exercise.interval.civil_start_time >= "{lo}" AND exercise.interval.civil_start_time < "{hi}"',
+                 f'exercise.interval.civil_end_time >= "{lo}" AND exercise.interval.civil_end_time < "{hi}"']
+        err = None
+        for f in tries:
+            try:
+                return self._list("exercise", f, 25)
+            except Exception as e:  # prova nästa filterform
+                err = e
+        raise err
 
     def sleep_temperature(self, start, end):
         f = f'daily_sleep_temperature_derivations.date >= "{start}" AND daily_sleep_temperature_derivations.date < "{end + timedelta(days=1)}"'

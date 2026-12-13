@@ -122,7 +122,7 @@ def sync(days):
 
     gc = cfg.get("google") or {}
     if gc.get("client_id"):
-        print("Google Health (Fitbit Air):")
+        print("Google Health (Fitbit):")
         h = sources.GoogleHealth(gc["client_id"], gc.get("client_secret", ""))
         merge(raw, "gh_hrv", step("HRV", lambda: h.daily_hrv(start, end)))
         merge(raw, "gh_rhr", step("vilopuls", lambda: h.daily_resting_hr(start, end)))
@@ -132,7 +132,8 @@ def sync(days):
         merge(raw, "gh_sleep_hr", step("sömnpuls", lambda: sleep_heart_rates(h, raw)))
         if not cfg.get("garmin_api_key"):
             # Ingen Garmin: passen kommer från Fitbit
-            merge(raw, "fitbit_activities", step("träningspass", lambda: [fitbit_to_activity(x) for x in h.exercise(start, end)]))
+            ex_start = start if raw.get("fitbit_activities") else end - timedelta(days=365)  # första gången: ett år bakåt
+            merge(raw, "fitbit_activities", step("träningspass", lambda: [fitbit_to_activity(x) for x in h.exercise(ex_start, end)]))
         merge(raw, "gh_act_hr", step("pass-puls från Fitbit", lambda: activity_heart_rates(h, raw)))
     else:
         print("Google Health: inget client_id i config.json – hoppar över")
