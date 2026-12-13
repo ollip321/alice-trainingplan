@@ -182,6 +182,13 @@ def _dur(s):
         return 0.0
 
 
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def fitbit_to_activity(p):
     """Gör om ett Fitbit-pass (Google Health 'exercise') till samma form som ett Garmin-pass."""
     e = p.get("exercise") or {}
@@ -199,8 +206,8 @@ def fitbit_to_activity(p):
         "startTimeGMT": st.strftime("%Y-%m-%d %H:%M:%S"),
         "startTimeLocal": (st + off).strftime("%Y-%m-%d %H:%M:%S"),
         "duration": dur, "movingDuration": dur,
-        "distance": (m.get("distanceMillimeters") or 0) / 1000,
-        "averageHR": m.get("averageHeartRateBeatsPerMinute"),
+        "distance": _num(m.get("distanceMillimeters")) / 1000,
+        "averageHR": _num(m.get("averageHeartRateBeatsPerMinute")) or None,
         "source": "fitbit",
     }
 

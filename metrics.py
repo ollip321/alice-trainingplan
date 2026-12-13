@@ -193,6 +193,15 @@ def activity_rows(raw, days, cfg):
         rest = (days.get(day) or {}).get("rhr") or cfg.get("rest_hr") or 55
         dur = (a.get("movingDuration") or a.get("duration") or 0) / 60
         avg_hr, hr_src = a.get("averageHR"), a.get("source") or "garmin"
+        try:
+            avg_hr = float(avg_hr) if avg_hr else None
+        except (TypeError, ValueError):
+            avg_hr = None
+        dist = a.get("distance")
+        try:
+            a = dict(a, distance=float(dist or 0))
+        except (TypeError, ValueError):
+            a = dict(a, distance=0.0)
         if not avg_hr and a.get("activityId") in fitbit_hr:
             avg_hr, hr_src = fitbit_hr[a["activityId"]]["avg"], "fitbit"
         t = trimp(dur, avg_hr, rest, max_hr, cfg.get("sex", "male"))
