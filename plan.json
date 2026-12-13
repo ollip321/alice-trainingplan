@@ -1,0 +1,240 @@
+{
+ "races": [
+  {
+   "name": "Premiärmilen",
+   "date": "2027-04-03",
+   "km": 10
+  },
+  {
+   "name": "Premiärhalvan",
+   "date": "2027-04-24",
+   "km": 21.1
+  }
+ ],
+ "sessions": [
+  {
+   "date": "2026-12-14",
+   "type": "Ben",
+   "desc": "Goblet squat 8–10, rumänska marklyft 8–10, bulgarian split squat 8/ben, höftlyft 10, vadpress stående + sittande 12–15 (långsamt). 2 set.",
+   "min": 50,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-15",
+   "type": "Lugn löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 30 min lugnt, pratvänligt tempo.",
+   "min": 30,
+   "km": 4,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "Överkropp",
+   "desc": "Hantelpress 8–10, sittande rodd 10, axelpress 10, latsdrag 8–10, face pulls 15. 2 set.",
+   "min": 45,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-17",
+   "type": "Prehab + core",
+   "desc": "Fötter: short foot 10 × 5 s, enbens-tåhäv med boll mellan hälarna 12, gummiband fotens insida 15. Höft: sidogång med band 12/sida, sidoliggande benlyft 15, enbens-RDL 8. Balans på ett ben 30 s. Core: dead bug 10, sidoplanka 30 s, Pallof press 10. 2 set.",
+   "min": 35,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-18",
+   "type": "Vila",
+   "desc": null,
+   "min": null,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-19",
+   "type": "Längre löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 40 min lugnt. Kan springas tillsammans.",
+   "min": 40,
+   "km": 5,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "Vila",
+   "desc": "Promenad går bra.",
+   "min": null,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-21",
+   "type": "Ben",
+   "desc": "Goblet squat 8–10, rumänska marklyft 8–10, bulgarian split squat 8/ben, höftlyft 10, vadpress stående + sittande 12–15 (långsamt). 3 set.",
+   "min": 50,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-22",
+   "type": "Lugn löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 30 min lugnt, pratvänligt tempo.",
+   "min": 30,
+   "km": 4,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2026-12-23",
+   "type": "Överkropp",
+   "desc": "Hantelpress 8–10, sittande rodd 10, axelpress 10, latsdrag 8–10, face pulls 15. 3 set.",
+   "min": 45,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-24",
+   "type": "Prehab + core",
+   "desc": "Fötter: short foot 10 × 5 s, enbens-tåhäv med boll mellan hälarna 12, gummiband fotens insida 15. Höft: sidogång med band 12/sida, sidoliggande benlyft 15, enbens-RDL 8. Balans på ett ben 30 s. Core: dead bug 10, sidoplanka 30 s, Pallof press 10. 3 set. God jul!",
+   "min": 35,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-25",
+   "type": "Vila",
+   "desc": null,
+   "min": null,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-26",
+   "type": "Längre löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 45 min lugnt.",
+   "min": 45,
+   "km": 6,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "Vila",
+   "desc": "Promenad går bra.",
+   "min": null,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-28",
+   "type": "Ben",
+   "desc": "Goblet squat 8–10, rumänska marklyft 8–10, bulgarian split squat 8/ben, höftlyft 10, vadpress stående + sittande 12–15 (långsamt). 3 set.",
+   "min": 50,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-29",
+   "type": "Lugn löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 35 min lugnt, varav 4 × 1 min lite snabbare med 2 min lugnt emellan.",
+   "min": 35,
+   "km": 5,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2026-12-30",
+   "type": "Överkropp",
+   "desc": "Hantelpress 8–10, sittande rodd 10, axelpress 10, latsdrag 8–10, face pulls 15. 3 set.",
+   "min": 45,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2026-12-31",
+   "type": "Prehab + core",
+   "desc": "Fötter: short foot 10 × 5 s, enbens-tåhäv med boll mellan hälarna 12, gummiband fotens insida 15. Höft: sidogång med band 12/sida, sidoliggande benlyft 15, enbens-RDL 8. Balans på ett ben 30 s. Core: dead bug 10, sidoplanka 30 s, Pallof press 10. 3 set. Gott nytt år!",
+   "min": 35,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2027-01-01",
+   "type": "Vila",
+   "desc": null,
+   "min": null,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2027-01-02",
+   "type": "Längre löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 50 min lugnt. Månadens längsta.",
+   "min": 50,
+   "km": 7,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2027-01-03",
+   "type": "Vila",
+   "desc": "Promenad går bra.",
+   "min": null,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2027-01-04",
+   "type": "Ben",
+   "desc": "Goblet squat 8–10, rumänska marklyft 8–10, bulgarian split squat 8/ben, höftlyft 10, vadpress stående + sittande 12–15 (långsamt). 2 set.",
+   "min": 50,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2027-01-05",
+   "type": "Lugn löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 30 min lugnt. Lättare vecka.",
+   "min": 30,
+   "km": 4,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2027-01-06",
+   "type": "Överkropp",
+   "desc": "Hantelpress 8–10, sittande rodd 10, axelpress 10, latsdrag 8–10, face pulls 15. 2 set.",
+   "min": 45,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2027-01-07",
+   "type": "Prehab + core",
+   "desc": "Fötter: short foot 10 × 5 s, enbens-tåhäv med boll mellan hälarna 12, gummiband fotens insida 15. Höft: sidogång med band 12/sida, sidoliggande benlyft 15, enbens-RDL 8. Balans på ett ben 30 s. Core: dead bug 10, sidoplanka 30 s, Pallof press 10. 2 set.",
+   "min": 35,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2027-01-08",
+   "type": "Vila",
+   "desc": null,
+   "min": null,
+   "km": null,
+   "pulse": null
+  },
+  {
+   "date": "2027-01-09",
+   "type": "Längre löpning",
+   "desc": "Börja med 5–10 min gång/väldigt lugn jogg. 40 min lugnt.",
+   "min": 40,
+   "km": 5,
+   "pulse": "Pratvänligt"
+  },
+  {
+   "date": "2027-01-10",
+   "type": "Vila",
+   "desc": "Promenad går bra.",
+   "min": null,
+   "km": null,
+   "pulse": null
+  }
+ ]
+}
